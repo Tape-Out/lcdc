@@ -5,8 +5,8 @@ kind: ip
 lang: bsv
 identity:
   slug: lcdc-tapeout-bsv
-  display_name: Lcdc
-  summary: One sentence saying what this block does.
+  display_name: LCDC
+  summary: 'A display controller.'
   category: peripheral
   subcategories:
   - lcdc
