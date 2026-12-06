@@ -1,37 +1,41 @@
 name: lcdc
 version: 0.1.0
-spec: '0.1'
+spec: '0.3'
 kind: ip
 lang: bsv
 identity:
   slug: lcdc-tapeout-bsv
-  display_name: LCDC
-  summary: 'A display controller.'
+  display_name: RGBHV and 8080 MCU display controller
+  summary: Display controller with programmable RGBHV timing generator, color-bar TPG, hardware OSD overlay box and 8080 MCU bus write FSM.
   category: peripheral
   subcategories:
+  - video
   - lcdc
   ip_family: lcdc
   integration_profile:
   - apb4-slave
-  maturity: planned
+  maturity: simulated
 contract:
   version: 1
   ctrl:
     shape: flat
     aw: 8
     dw: 32
+  irq:
+  - name: irq
+    kind: level
 params:
-  dataWidth:
+  rgbBits:
     type: int
-    default: 32
-    range:
-    - 1
-    - 32
-    desc: width of the data and mirror registers
+    default: 16
+    range: [16, 24]
 features:
-  invert:
+  mcu8080:
     type: bool
-    default: false
+    default: true
+  osd:
+    type: bool
+    default: true
 emit:
 - kind: bsv
   package: Lcdc
@@ -39,6 +43,10 @@ emit:
   config_type: LcdcCfg
   interface: LcdcIfc
   ctrl: regs
+  pins:
+  - name: disp
+    type: LcdcPins
+    targs: [rgbBits]
 - kind: verilog-flat
   bus: apb4
 deps:
